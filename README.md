@@ -42,6 +42,8 @@ This repository provides a comprehensive end-to-end benchmark for **Bangla-Engli
 
 ## Dataset Overview
 
+The primary dataset used in this research is available on Kaggle: **[Code-Mixed Offensive Bangla-English-Hindi Dataset](https://www.kaggle.com/datasets/mdnishatraihan/code-mixed-offensive-bangla-english-hindi)**.
+
 The main dataset consists of **100,000 code-mixed social media posts** categorized into binary target labels:
 - `NOT` : Not Offensive (~66.7%)
 - `OFF` : Offensive (~33.3%)
