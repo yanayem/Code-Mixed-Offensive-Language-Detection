@@ -1,5 +1,7 @@
 # Code-Mixed Offensive Language Detection in Bangla, English, and Hindi
 
+*Research Paper Title*: **Beyond Gated Fusion: A Leakage-Aware Study of Synthetic-to-Natural Generalization in Trilingual Code-Mixed Offensive Language Detection**
+
 ---
 
 ### Contributors / Authors
@@ -19,12 +21,10 @@
 
 Social media content in South Asian contexts frequently exhibits **code-mixing**—alternating between English (Latin script), Bengali, and Hindi (Devanagari script) within a single post or sentence. Detecting offensive content in such code-mixed environments presents unique NLP challenges, including non-standard orthography, multi-script mixing, informal Romanized transliterations (Banglish/Hinglish), and severe data leakage risks from user metadata and source augmentation.
 
-This repository provides a comprehensive end-to-end benchmark for **Bangla-English-Hindi Code-Mixed Offensive Language Detection**, covering:
-1. **Exploratory Data Analysis (EDA) & Data Quality Audits**: Identifying missing metadata, source augmentation duplicates, user-level label purity, and multi-script distributions.
-2. **Leakage-Safe Preprocessing & Evaluation Protocol**: Connected-component user/source grouping using Union-Find to eliminate duplicate and metadata leakage across folds.
-3. **Machine Learning Baselines**: Dummy Classifiers, Naive Bayes, TF-IDF + Logistic Regression, and TF-IDF + LinearSVC under random vs. grouped splits.
-4. **Multilingual Transformer Embeddings & Hybrids**: Feature extraction using `google/muril-base-cased` and `FacebookAI/xlm-roberta-base` with Focal Loss and late fusion probability ensembling (`Version/code-offensive-old_version.ipynb`).
-5. **End-to-End Fine-Tuning & Tri-Branch Gated Fusion**: End-to-end joint model fine-tuning with script features, differential learning rates, and external benchmark evaluation on OffMix-3L (`Version/Fiinal ready version Offensive Language Detection.ipynb`).
+This repository provides a comprehensive end-to-end benchmark for **Bangla-English-Hindi Code-Mixed Offensive Language Detection**, offering three primary research contributions:
+1. **Overlap Audit & Leakage-Safe Partitioning Protocol**: Connected-component user/source grouping using Union-Find on shared source IDs and normalized text to eliminate duplicate and metadata leakage across splits.
+2. **Matched Model Comparisons**: Standalone classifiers (LinearSVC, MuRIL, XLM-R), conventional gated fusion, and an extended tri-branch architecture conditioned on Script proportions, pairwise Interactions, and Auxiliary Reliability entropy (SIR-Gate).
+3. **Synthetic-to-Natural Generalization Audit**: External evaluation on 1,001 naturally written OffMix-3L social media posts assessing classification accuracy, source domain calibration, and dynamic gate weight allocation.
 
 ---
 
@@ -129,7 +129,12 @@ To prevent optimistic metric inflation caused by duplicate texts and repeated so
 
 ## Transformer & Hybrid Model Experiments
 
-### SIR-Gate Architecture Diagram
+### SIR-Gate Concept Breakdown & Architecture
+The **SIR-Gate** model is a **Script, Interaction, and Reliability Gated Tri-Branch Architecture** designed for multilingual code-mixed text:
+- **S (Script Proportions)**: Character script density distributions across Bengali (`\u0980-\u09FF`), Devanagari/Hindi (`\u0900-\u097F`), Latin, and non-alphabetic tokens.
+- **I (Pairwise Interactions)**: Element-wise feature cross-products ($p_m \odot p_x$, $p_m \odot p_t$, $p_x \odot p_t$) capturing representation interactions between MuRIL, XLM-R, and TF-IDF branches.
+- **R (Auxiliary Reliability)**: Entropy-based confidence estimates ($1 + \sum q_j \log_2 q_j$) calculated from auxiliary classification heads attached to each branch to regulate dynamic gating.
+
 ![SIR-Gate Architecture](./Paper_Figures/01_architecture.png)
 
 ### 1. Feature-Level Hybrids & Ensembles (`Version/code-offensive-old_version.ipynb`)
@@ -157,7 +162,19 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 
 ![Adaptive Gate Weights](./Paper_Figures/11_gate_weights.png)
 
-### 3. Hyperparameters & Training Settings (V10 / SIR-Gate)
+### 3. Synthetic-to-Natural Generalization Benchmark (Internal vs Natural OffMix-3L)
+
+| Model / Architecture | Internal Synthetic Holdout Macro-F1 | External Natural OffMix-3L Macro-F1 |
+|---|---:|---:|
+| **Standalone MuRIL** | 78.90% | **60.10%** |
+| **Conventional Fusion (V7)** | 79.80% | **60.00%** |
+| **LinearSVC Baseline** | 77.69% | 54.00% |
+| **SIR-Gate (Gated Tri-Branch)** | **80.43%** | 47.30% |
+| **SIR-Gate Ablations** | 79.97% – 80.46% | 45.60% – 51.30% |
+
+> **Key Research Discovery**: While SIR-Gate achieves the highest score on synthetic internal holdout data (**80.43% Macro-F1**), standalone MuRIL (**60.10%**) and conventional fusion (**60.00%**) generalize significantly better on naturally written out-of-distribution OffMix-3L text. Dynamic gates allocate **69–70% of mean weight** to lexical TF-IDF n-gram features, which causes the gated model to memorize synthetic training artifacts rather than transferring well to natural writing. Paired bootstrap testing confirms no statistically significant advantage for SIR-Gate over conventional fusion on internal synthetic data ($\Delta = -0.003$, 95% CI $[-0.012, 0.006]$).
+
+### 4. Hyperparameters & Training Settings (V10 / SIR-Gate)
 - **Model Backbones**: `google/muril-base-cased` (placed on `cuda:0`) and `FacebookAI/xlm-roberta-base` (placed on `cuda:1`).
 - **Differential Learning Rates**: `LR_ENCODER = 2e-5`, `LR_TFIDF = 5e-4`, `LR_FUSION = 1e-3` with AdamW optimizer (`weight_decay = 0.01`).
 - **Loss Function**: Class-balanced Focal Loss ($\gamma = 2.0$) with auxiliary loss supervision ($0.2 \times \sum \text{focal\_loss}(\text{aux}_j)$).
@@ -229,7 +246,7 @@ jupyter notebook Version/project_baseline.ipynb
 ```
 
 #### Step 2: Comprehensive EDA & Data Quality Auditing
-Launch `Version/EDA audit.ipynb` for complete missingness matrix visualization, duplicate text auditing, source ID grouping, and script distribution analysis:
+Launch `Version/EDA audit.ipynb` for complete missingness analysis, duplicate text auditing, source ID grouping, and script distribution analysis:
 ```bash
 jupyter notebook "Version/EDA audit.ipynb"
 ```
