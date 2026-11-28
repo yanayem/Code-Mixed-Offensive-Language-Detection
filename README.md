@@ -148,6 +148,15 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 | Single MuRIL | `google/muril-base-cased` | Leakage-Safe Holdout | 81.10% | 78.90% | 70.05% |
 | Single XLM-R | `FacebookAI/xlm-roberta-base` | Leakage-Safe Holdout | 79.05% | 76.25% | 66.80% |
 
+### 3. Hyperparameters & Training Settings (V10 / SIR-Gate)
+- **Model Backbones**: `google/muril-base-cased` (placed on `cuda:0`) and `FacebookAI/xlm-roberta-base` (placed on `cuda:1`).
+- **Differential Learning Rates**: `LR_ENCODER = 2e-5`, `LR_TFIDF = 5e-4`, `LR_FUSION = 1e-3` with AdamW optimizer (`weight_decay = 0.01`).
+- **Loss Function**: Class-balanced Focal Loss ($\gamma = 2.0$) with auxiliary loss supervision ($0.2 \times \sum \text{focal\_loss}(\text{aux}_j)$).
+- **Batch Size & Accumulation**: Micro batch size = 4, Gradient accumulation steps = 4 (Effective batch size = 16).
+- **Sequence Length**: `MAX_LENGTH = 96`.
+- **TF-IDF Projections**: Word (1-2 grams, 60k max features) + Char (3-5 grams, 80k max features) projected to 192 dimensions.
+- **Hardware & Calibration**: Dual Kaggle Tesla T4 GPUs with Automatic Mixed Precision (AMP), temperature scaling, and validation-optimized thresholding.
+
 ---
 
 ## Repository Structure
