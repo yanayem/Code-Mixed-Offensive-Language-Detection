@@ -104,6 +104,8 @@ To prevent optimistic metric inflation caused by duplicate texts and repeated so
   - Rows sharing the same `user`, same `id`, or same normalized text are linked into connected groups via Union-Find.
   - Stratified Group K-Fold / Grouped Shuffle Split enforces zero group overlap between train and validation sets.
 
+![Leakage-Safe Evaluation Protocol](./Paper_Figures/02_protocol.png)
+
 ---
 
 ## Baseline Models & Benchmark Performance
@@ -121,9 +123,14 @@ To prevent optimistic metric inflation caused by duplicate texts and repeated so
 
 > **Key Finding**: Random row splits inflate validation metrics (~89.3% vs ~80.3%) due to source ID and text overlap across splits. Leakage-safe grouped validation reflects true model performance.
 
+![Model Performance Comparison](./Paper_Figures/04_model_comparison.png)
+
 ---
 
 ## Transformer & Hybrid Model Experiments
+
+### SIR-Gate Architecture Diagram
+![SIR-Gate Architecture](./Paper_Figures/01_architecture.png)
 
 ### 1. Feature-Level Hybrids & Ensembles (`Version/code-offensive-old_version.ipynb`)
 Frozen embedding extraction using multilingual transformers under 5-Fold User-Grouped CV on 60,000 training rows:
@@ -148,6 +155,8 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 | Single MuRIL | `google/muril-base-cased` | Leakage-Safe Holdout | 81.10% | 78.90% | 70.05% |
 | Single XLM-R | `FacebookAI/xlm-roberta-base` | Leakage-Safe Holdout | 79.05% | 76.25% | 66.80% |
 
+![Adaptive Gate Weights](./Paper_Figures/11_gate_weights.png)
+
 ### 3. Hyperparameters & Training Settings (V10 / SIR-Gate)
 - **Model Backbones**: `google/muril-base-cased` (placed on `cuda:0`) and `FacebookAI/xlm-roberta-base` (placed on `cuda:1`).
 - **Differential Learning Rates**: `LR_ENCODER = 2e-5`, `LR_TFIDF = 5e-4`, `LR_FUSION = 1e-3` with AdamW optimizer (`weight_decay = 0.01`).
@@ -163,6 +172,24 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 
 ```text
 .
+├── Paper_Figures/                              # Publication-ready figures and visual documentation
+│   ├── README.md                               # Detailed visual documentation for all paper figures
+│   ├── 01_architecture.png                     # SIR-Gate Gated Tri-Branch architecture diagram
+│   ├── 02_protocol.png                         # Connected-component leakage-safe evaluation protocol
+│   ├── 03_class_distribution.png              # Class distribution across internal splits
+│   ├── 04_model_comparison.png                 # Macro-F1 comparison across all model variants
+│   ├── 05_ablation.png                         # Component ablation performance comparison
+│   ├── 06_calibration.png                      # Temperature scaling & decision threshold calibration
+│   ├── 07_train_loss.png                       # Training loss curves over epochs
+│   ├── 08_val_macro_f1.png                     # Validation Macro-F1 curves over epochs
+│   ├── 09_pr_outer.png / 09_pr_external.png    # Precision-Recall curves (Holdout / OffMix-3L)
+│   ├── 09_roc_outer.png / 09_roc_external.png  # ROC curves (Holdout / OffMix-3L)
+│   ├── 10_cm_SIR_outer.png                     # Confusion matrices for SIR-Gate, V7, MuRIL
+│   ├── 11_gate_weights.png                     # Softmax branch gate weight distributions
+│   ├── 12_bootstrap.png                        # Paired bootstrap confidence intervals
+│   ├── 13_efficiency.png                       # GPU execution time vs Macro-F1 efficiency trade-off
+│   ├── 14_off_recall.png                       # Minority class (OFF) recall comparison
+│   └── 15_generalization_gap.png               # Internal holdout vs external OffMix-3L generalization gap
 ├── Version/
 │   ├── project_baseline.ipynb                  # Assignment Part B Kickoff (Worksheet Exhibit E, Model Card, Baseline Exhibit F, Next Steps, AI Disclosure Exhibit G)
 │   ├── EDA audit.ipynb                         # Detailed Kaggle-ready EDA, missingness matrix, duplicate & leakage audits
@@ -174,6 +201,8 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 ├── submission.csv                              # Model submission predictions (generated)
 └── README.md                                   # Project documentation
 ```
+
+For complete visual documentation and individual figure descriptions, see [Paper Figures Documentation](./Paper_Figures/README.md).
 
 ---
 
