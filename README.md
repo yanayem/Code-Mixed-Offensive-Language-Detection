@@ -23,7 +23,7 @@ This repository provides a comprehensive end-to-end benchmark for **Bangla-Engli
 1. **Exploratory Data Analysis (EDA) & Data Quality Audits**: Identifying missing metadata, source augmentation duplicates, user-level label purity, and multi-script distributions.
 2. **Leakage-Safe Preprocessing & Evaluation Protocol**: Connected-component user/source grouping using Union-Find to eliminate duplicate and metadata leakage across folds.
 3. **Machine Learning Baselines**: Dummy Classifiers, Naive Bayes, TF-IDF + Logistic Regression, and TF-IDF + LinearSVC under random vs. grouped splits.
-4. **Multilingual Transformer Embeddings & Hybrids**: Feature extraction using `google/muril-base-cased` and `FacebookAI/xlm-roberta-base` with Focal Loss and late fusion probability ensembling (`Version/code-offensive-v6.ipynb`).
+4. **Multilingual Transformer Embeddings & Hybrids**: Feature extraction using `google/muril-base-cased` and `FacebookAI/xlm-roberta-base` with Focal Loss and late fusion probability ensembling (`Version/code-offensive-old_version.ipynb`).
 5. **End-to-End Fine-Tuning & Tri-Branch Gated Fusion**: End-to-end joint model fine-tuning with script features, differential learning rates, and external benchmark evaluation on OffMix-3L (`Version/Fiinal ready version Offensive Language Detection.ipynb`).
 
 ---
@@ -125,7 +125,7 @@ To prevent optimistic metric inflation caused by duplicate texts and repeated so
 
 ## Transformer & Hybrid Model Experiments
 
-### 1. Feature-Level Hybrids & Ensembles (`Version/code-offensive-v6.ipynb`)
+### 1. Feature-Level Hybrids & Ensembles (`Version/code-offensive-old_version.ipynb`)
 Frozen embedding extraction using multilingual transformers under 5-Fold User-Grouped CV on 60,000 training rows:
 
 | Model / Track | Feature Representation | Validation | Accuracy | Macro-F1 | Weighted-F1 | OFF-F1 | ROC-AUC |
@@ -166,54 +166,59 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 ├── Version/
 │   ├── project_baseline.ipynb                  # Assignment Part B Kickoff (Worksheet Exhibit E, Model Card, Baseline Exhibit F, Next Steps, AI Disclosure Exhibit G)
 │   ├── EDA audit.ipynb                         # Detailed Kaggle-ready EDA, missingness matrix, duplicate & leakage audits
-│   ├── code-offensive-v6.ipynb                 # 5-Fold User-Grouped CV with Frozen MuRIL & XLM-R Embeddings & Late Fusion
+│   ├── code-offensive-old_version.ipynb        # 5-Fold User-Grouped CV with Frozen MuRIL & XLM-R Embeddings & Late Fusion
 │   └── Fiinal ready version Offensive Language Detection.ipynb # V10 Deadline SIR-Gate full end-to-end transformer fine-tuning & Gated Tri-Branch Fusion
 ├── basilineversion.ipynb                       # Main ML baseline notebook (EDA, preprocessing, TF-IDF + LinearSVC/Logistic Regression)
 ├── train_processed.csv                         # Preprocessed training dataset (generated)
 ├── test_processed.csv                          # Preprocessed test dataset (generated)
 ├── submission.csv                              # Model submission predictions (generated)
-├── NEXT_STEPS.md                               # Research roadmap & publication plan
 └── README.md                                   # Project documentation
 ```
 
 ---
 
-## Usage & Replication
+## Usage & Replication Guide
 
-### Prerequisites & Dependencies
+### Environment Setup & Installation
+
+Clone the repository and install the necessary dependencies in your Python environment (Python 3.8+ recommended):
 
 ```bash
-pip install pandas numpy scikit-learn matplotlib scipy torch transformers sentencepiece
+git clone https://github.com/yanayem/Code-Mixed-Offensive-Language-Detection.git
+cd Code-Mixed-Offensive-Language-Detection
+
+# Install required Python packages
+pip install pandas numpy scikit-learn matplotlib scipy joblib requests safetensors torch transformers sentencepiece
 ```
 
-### Running the Pipelines
+### Execution Steps by Experiment Phase
 
-#### 1. Baseline & Assignment Part B Deliverable
-Run `Version/project_baseline.ipynb` for paper evaluation, worksheet answers, baseline experiments, and submission summary:
+#### Step 1: Project Kickoff & Baseline (Assignment Part B Deliverable)
+Launch `Version/project_baseline.ipynb` to review the paper worksheet, model cards, baseline TF-IDF models, and submission outputs:
 ```bash
 jupyter notebook Version/project_baseline.ipynb
 ```
 
-#### 2. Detailed Data Quality Audit & EDA
-Run `Version/EDA audit.ipynb` for complete missingness analysis, duplicate text auditing, and script distributions:
+#### Step 2: Comprehensive EDA & Data Quality Auditing
+Launch `Version/EDA audit.ipynb` for complete missingness matrix visualization, duplicate text auditing, source ID grouping, and script distribution analysis:
 ```bash
 jupyter notebook "Version/EDA audit.ipynb"
 ```
 
-#### 3. ML Baselines
-Run `basilineversion.ipynb` for TF-IDF vectorization, Grouped Shuffle Split, and LinearSVC benchmark models:
+#### Step 3: Machine Learning Baselines Pipeline
+Launch `basilineversion.ipynb` for TF-IDF vectorization (word 1-2 + char 3-5 n-grams), Grouped Shuffle Split validation, Naive Bayes, Logistic Regression, and LinearSVC benchmark models:
 ```bash
 jupyter notebook basilineversion.ipynb
 ```
 
-#### 4. Transformer Feature Extraction & Ensembles (v6)
-Run `Version/code-offensive-v6.ipynb` for 5-fold user-grouped feature extraction with MuRIL and XLM-RoBERTa embeddings and Focal Loss training:
+#### 4. Transformer Embedding Feature Extraction & Ensembles (v6)
+Launch `Version/code-offensive-old_version.ipynb` for 5-fold user-grouped feature extraction using frozen `google/muril-base-cased` and `FacebookAI/xlm-roberta-base` embeddings, MLP training with Focal Loss, and late fusion probability ensembling:
 ```bash
-jupyter notebook Version/code-offensive-v6.ipynb
+jupyter notebook Version/code-offensive-old_version.ipynb
 ```
 
-#### 5. End-to-End Fine-Tuning & Tri-Branch Gated Fusion (v10 / SIR-Gate)
-Run `Version/Fiinal ready version Offensive Language Detection.ipynb` on GPU (dual T4 setup recommended) for full joint fine-tuning, gated attention fusion, and OffMix-3L external evaluation:
+#### 5. End-to-End Fine-Tuning & Tri-Branch Gated Fusion (V10 / SIR-Gate)
+Launch `Version/Fiinal ready version Offensive Language Detection.ipynb` (dual GPU T4 environment recommended, e.g. Kaggle/Colab) for full joint transformer fine-tuning, differential learning rates, script feature fusion, and external benchmark evaluation on OffMix-3L:
 ```bash
 jupyter notebook "Version/Fiinal ready version Offensive Language Detection.ipynb"
 ```
