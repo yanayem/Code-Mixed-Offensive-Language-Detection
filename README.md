@@ -1,21 +1,21 @@
-# 🚀 Code-Mixed Offensive Language Detection in Bangla, English, and Hindi
+# Code-Mixed Offensive Language Detection in Bangla, English, and Hindi
 
 ---
 
-### 👥 Contributors / Authors
+### Contributors / Authors
 - **[Arefa Rahman](https://github.com/ArefaRahmanApy)** (ID: 20245103017)
 - **[Taspiya Jannat Prottasa](https://github.com/prottasajannat)** (ID: 20245103057)
 - **[Md. Iftekher](https://github.com/iftekharifti02)** (ID: 20245103077)
 - **[Yacin Arafat](https://github.com/yanayem)** (ID: 20245103160)
 
-### 👩‍🏫 Supervised By
+### Supervised By
 - **Fateha Jannat Ayrin**  
   *Lecturer, Department of Computer Science and Engineering (CSE)*  
   *Bangladesh University of Business and Technology (BUBT)*
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
 Social media content in South Asian contexts frequently exhibits **code-mixing**—alternating between English (Latin script), Bengali, and Hindi (Devanagari script) within a single post or sentence. Detecting offensive content in such code-mixed environments presents unique NLP challenges, including non-standard orthography, multi-script mixing, informal Romanized transliterations (Banglish/Hinglish), and severe data leakage risks from user metadata and source augmentation.
 
@@ -28,7 +28,7 @@ This repository provides a comprehensive end-to-end benchmark for **Bangla-Engli
 
 ---
 
-## 📚 Literature Review / Reviewed Papers
+## Literature Review / Reviewed Papers
 
 | Paper Title | Model(s) Used | Dataset Used | Key Results |
 |---|---|---|---|
@@ -40,7 +40,7 @@ This repository provides a comprehensive end-to-end benchmark for **Bangla-Engli
 
 ---
 
-## 📊 Dataset Overview
+## Dataset Overview
 
 The main dataset consists of **100,000 code-mixed social media posts** categorized into binary target labels:
 - `NOT` : Not Offensive (~66.7%)
@@ -66,7 +66,7 @@ The main dataset consists of **100,000 code-mixed social media posts** categoriz
 
 ---
 
-## ⚠️ Data Quality & Leakage Audit Insights
+## Data Quality & Leakage Audit Insights
 
 1. **Missing Metadata Handling**:
    - ~20.67% of rows in train and test splits have missing metadata (`id`, `user`, `state`, `time`).
@@ -85,7 +85,7 @@ The main dataset consists of **100,000 code-mixed social media posts** categoriz
 
 ---
 
-## 🧹 Multilingual Preprocessing Strategy
+## Multilingual Preprocessing Strategy
 
 Traditional English NLP pipelines (English stopword removal, stemming, dropping non-ASCII characters) destroy code-mixed Bangla-English-Hindi text.
 
@@ -97,7 +97,7 @@ Traditional English NLP pipelines (English stopword removal, stemming, dropping 
 
 ---
 
-## 🛡️ Leakage-Safe Evaluation Protocol
+## Leakage-Safe Evaluation Protocol
 
 To prevent optimistic metric inflation caused by duplicate texts and repeated source IDs:
 - **Connected-Component Grouped Validation**:
@@ -106,7 +106,7 @@ To prevent optimistic metric inflation caused by duplicate texts and repeated so
 
 ---
 
-## 📈 Baseline Models & Benchmark Performance
+## Baseline Models & Benchmark Performance
 
 ### Machine Learning Baselines
 
@@ -123,7 +123,7 @@ To prevent optimistic metric inflation caused by duplicate texts and repeated so
 
 ---
 
-## 🤖 Transformer & Hybrid Model Experiments
+## Transformer & Hybrid Model Experiments
 
 ### 1. Feature-Level Hybrids & Ensembles (`Version/code-offensive-v6.ipynb`)
 Frozen embedding extraction using multilingual transformers under 5-Fold User-Grouped CV on 60,000 training rows:
@@ -150,7 +150,7 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 
 ---
 
-## 🚀 Repository Structure
+## Repository Structure
 
 ```text
 .
@@ -169,7 +169,7 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 
 ---
 
-## 🛠️ Usage & Replication
+## Usage & Replication
 
 ### Prerequisites & Dependencies
 
@@ -211,6 +211,6 @@ jupyter notebook "Version/Fiinal ready version Offensive Language Detection.ipyn
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).
