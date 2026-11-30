@@ -20,6 +20,7 @@ checkpoints/
 *.safetensors
 *.ckpt
 *.bin
+results/technical_revision_outputs.zip
 
 # Sensitive Credentials & Local Configs
 .env
