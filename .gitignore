@@ -1,4 +1,37 @@
+# IDE Configuration
 .idea/
-*.pyc
+.vscode/
+
+# Python & Virtual Environments
 __pycache__/
+*.pyc
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter Notebook Checkpoints
 .ipynb_checkpoints/
+
+# Model Checkpoints & Large Weights
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+
+# Sensitive Credentials & Local Configs
+.env
+.env.*
+kaggle.json
+
+# Raw & Processed Datasets (keep figure CSVs)
+data/
+train_processed.csv
+test_processed.csv
+submission.csv
+
+# Operating System Files
+.DS_Store
+Thumbs.db

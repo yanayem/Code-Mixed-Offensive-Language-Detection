@@ -106,7 +106,7 @@ To prevent optimistic metric inflation caused by duplicate texts and repeated so
   - Rows sharing the same `user`, same `id`, or same normalized text are linked into connected groups via Union-Find.
   - Stratified Group K-Fold / Grouped Shuffle Split enforces zero group overlap between train and validation sets.
 
-![Leakage-Safe Evaluation Protocol](./Paper_Figures/02_protocol.png)
+![Leakage-Safe Evaluation Protocol](./figures/02_protocol.png)
 
 ---
 
@@ -125,7 +125,7 @@ To prevent optimistic metric inflation caused by duplicate texts and repeated so
 
 > **Key Finding**: Random row splits inflate validation metrics (~89.3% vs ~80.3%) due to source ID and text overlap across splits. Leakage-safe grouped validation reflects true model performance.
 
-![Model Performance Comparison](./Paper_Figures/04_model_comparison.png)
+![Model Performance Comparison](./figures/04_model_comparison.png)
 
 ---
 
@@ -137,9 +137,9 @@ The **SIR-Gate** model is a **Script, Interaction, and Reliability Gated Tri-Bra
 - **I (Pairwise Interactions)**: Element-wise feature cross-products ($p_m \odot p_x$, $p_m \odot p_t$, $p_x \odot p_t$) capturing representation interactions between MuRIL, XLM-R, and TF-IDF branches.
 - **R (Auxiliary Reliability)**: Entropy-based confidence estimates ($1 + \sum q_j \log_2 q_j$) calculated from auxiliary classification heads attached to each branch to regulate dynamic gating.
 
-![SIR-Gate Architecture](./Paper_Figures/01_architecture.png)
+![SIR-Gate Architecture](./figures/01_architecture.png)
 
-### 1. Feature-Level Hybrids & Ensembles (`Notebooks/V6_ tfidf_svm_baseline.ipynb`)
+### 1. Feature-Level Hybrids & Ensembles (`notebooks/preliminary_experiments/tfidf_svm_baseline.ipynb`)
 Frozen embedding extraction using multilingual transformers under 5-Fold User-Grouped CV on 60,000 training rows:
 
 | Model / Track | Feature Representation | Validation | Accuracy | Macro-F1 | Weighted-F1 | OFF-F1 | ROC-AUC |
@@ -149,7 +149,7 @@ Frozen embedding extraction using multilingual transformers under 5-Fold User-Gr
 | MuRIL + MLP | `google/muril-base-cased` (768-d) | Grouped 5-Fold | 77.56% | 74.42% | 77.41% | 65.46% | 0.8163 |
 | XLM-R + MLP | `FacebookAI/xlm-roberta-base` (768-d) | Grouped 5-Fold | 76.29% | 73.17% | 76.23% | 64.03% | 0.8087 |
 
-### 2. Full End-to-End Fine-Tuning & Tri-Branch Gated Fusion (`Notebooks/SIR-Gate final version Offensive Language Detection.ipynb`)
+### 2. Full End-to-End Fine-Tuning & Tri-Branch Gated Fusion (`notebooks/01_main_experiment.ipynb`)
 End-to-end trainable transformer backbones with differential learning rates, script density features, and adaptive gated attention:
 
 | Model / Architecture | Backbones / Features | Validation Strategy | Accuracy | Macro-F1 | OFF-F1 |
@@ -162,7 +162,7 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 | Single MuRIL | `google/muril-base-cased` | Leakage-Safe Holdout | 81.10% | 78.90% | 70.05% |
 | Single XLM-R | `FacebookAI/xlm-roberta-base` | Leakage-Safe Holdout | 79.05% | 76.25% | 66.80% |
 
-![Adaptive Gate Weights](./Paper_Figures/11_gate_weights.png)
+![Adaptive Gate Weights](./figures/11_gate_weights.png)
 
 ### 3. Synthetic-to-Natural Generalization Benchmark (Internal vs Natural OffMix-3L)
 
@@ -176,7 +176,7 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 
 > **Key Research Discovery**: While SIR-Gate achieves the highest score on synthetic internal holdout data (**80.43% Macro-F1**), standalone MuRIL (**60.10%**) and conventional fusion (**60.00%**) generalize significantly better on naturally written out-of-distribution OffMix-3L text. Dynamic gates allocate **69–70% of mean weight** to lexical TF-IDF n-gram features, which causes the gated model to memorize synthetic training artifacts rather than transferring well to natural writing. Paired bootstrap testing confirms no statistically significant advantage for SIR-Gate over conventional fusion on internal synthetic data ($\Delta = -0.003$, 95% CI $[-0.012, 0.006]$).
 
-### 4. Hyperparameters & Training Settings (V10 / SIR-Gate)
+### 4. Hyperparameters & Training Settings (SIR-Gate)
 - **Model Backbones**: `google/muril-base-cased` (placed on `cuda:0`) and `FacebookAI/xlm-roberta-base` (placed on `cuda:1`).
 - **Differential Learning Rates**: `LR_ENCODER = 2e-5`, `LR_TFIDF = 5e-4`, `LR_FUSION = 1e-3` with AdamW optimizer (`weight_decay = 0.01`).
 - **Loss Function**: Class-balanced Focal Loss ($\gamma = 2.0$) with auxiliary loss supervision ($0.2 \times \sum \text{focal\_loss}(\text{aux}_j)$).
@@ -191,7 +191,15 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 
 ```text
 .
-├── Paper_Figures/                              # Publication-ready figures and visual documentation
+├── notebooks/                                  # Primary research notebooks
+│   ├── 00_dataset_audit.ipynb                  # Dataset EDA, missingness matrix, duplicate & leakage audits
+│   ├── 01_main_experiment.ipynb                # Primary SIR-Gate end-to-end model, baselines, ablations & OffMix-3L evaluation
+│   └── preliminary_experiments/                # Exploratory baselines and early phase iterations
+│       ├── early_baseline.ipynb                # Initial ML baseline models & preprocessing checks
+│       ├── initial_baseline.ipynb              # Assignment kickoff & baseline model card worksheets
+│       ├── tfidf_svm_baseline.ipynb            # ML baselines (LinearSVC, Logistic Regression, Naive Bayes)
+│       └── gated_fusion_cross_validation.ipynb # 5-Fold User-Grouped CV with frozen MuRIL & XLM-R embeddings
+├── figures/                                    # Publication-ready figures and visual documentation
 │   ├── README.md                               # Detailed visual documentation for all paper figures
 │   ├── 01_architecture.png                     # SIR-Gate Gated Tri-Branch architecture diagram
 │   ├── 02_protocol.png                         # Connected-component leakage-safe evaluation protocol
@@ -209,20 +217,28 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 │   ├── 13_efficiency.png                       # GPU execution time vs Macro-F1 efficiency trade-off
 │   ├── 14_off_recall.png                       # Minority class (OFF) recall comparison
 │   └── 15_generalization_gap.png               # Internal holdout vs external OffMix-3L generalization gap
-├── Notebooks/
-│   ├── project_baseline.ipynb                  # Assignment Part B Kickoff (Worksheet Exhibit E, Model Card, Baseline Exhibit F, Next Steps, AI Disclosure Exhibit G)
-│   ├── EDA audit.ipynb                         # Detailed Kaggle-ready EDA, missingness matrix, duplicate & leakage audits
-│   ├── V6_ tfidf_svm_baseline.ipynb            # ML Baselines & TF-IDF + LinearSVC Models
-│   ├── V7 gated_fusion_cross_validation.ipynb # 5-Fold User-Grouped CV with Frozen MuRIL & XLM-R Embeddings & Late Fusion
-│   └── SIR-Gate final version Offensive Language Detection.ipynb # V10 Deadline SIR-Gate full end-to-end transformer fine-tuning & Gated Tri-Branch Fusion
-├── basilineversion.ipynb                       # Main ML baseline notebook (EDA, preprocessing, TF-IDF + LinearSVC/Logistic Regression)
-├── train_processed.csv                         # Preprocessed training dataset (generated)
-├── test_processed.csv                          # Preprocessed test dataset (generated)
-├── submission.csv                              # Model submission predictions (generated)
-└── README.md                                   # Project documentation
+├── results/                                    # Exported model outputs, metrics & evaluation zips
+│   └── main_experiment_outputs.zip             # Main experiment model evaluation checkpoints & metrics
+├── splits/                                     # Grouped train/val/test split partition metadata
+├── requirements.txt                            # Python dependencies for full reproducibility
+├── .gitignore                                  # Git ignore rules for checkpoints, cache, and datasets
+└── README.md                                   # Main repository overview documentation
 ```
 
-For complete visual documentation and individual figure descriptions, see [Paper Figures Documentation](./Paper_Figures/README.md).
+For complete visual documentation and individual figure descriptions, see [Paper Figures Documentation](./figures/README.md).
+
+---
+
+## Notebook Execution Order & Reproducibility Guide
+
+To reproduce the study results from scratch, execute notebooks in the following sequence:
+
+1. **`notebooks/00_dataset_audit.ipynb`**:
+   - Performs Kaggle dataset missingness analysis, duplicate text detection, Union-Find source grouping, and script proportion profiling.
+2. **`notebooks/01_main_experiment.ipynb`**:
+   - Runs the main SIR-Gate tri-branch architecture fine-tuning, single-backbone baselines (MuRIL, XLM-R), component ablations (`no_script`, `no_reliability`, `no_interaction`), threshold calibration, and external OffMix-3L generalization audit.
+3. **`notebooks/preliminary_experiments/`**:
+   - Contains preliminary explorations (`early_baseline.ipynb`, `tfidf_svm_baseline.ipynb`, `gated_fusion_cross_validation.ipynb`).
 
 ---
 
@@ -230,46 +246,14 @@ For complete visual documentation and individual figure descriptions, see [Paper
 
 ### Environment Setup & Installation
 
-Clone the repository and install the necessary dependencies in your Python environment (Python 3.8+ recommended):
+Clone the repository and install dependencies in your Python environment (Python 3.8+ recommended):
 
 ```bash
 git clone https://github.com/yanayem/Code-Mixed-Offensive-Language-Detection.git
 cd Code-Mixed-Offensive-Language-Detection
 
-# Install required Python packages
-pip install pandas numpy scikit-learn matplotlib scipy joblib requests safetensors torch transformers sentencepiece
-```
-
-### Execution Steps by Experiment Phase
-
-#### Step 1: Project Kickoff & Baseline (Assignment Part B Deliverable)
-Launch `Notebooks/project_baseline.ipynb` to review the paper worksheet, model cards, baseline TF-IDF models, and submission outputs:
-```bash
-jupyter notebook Notebooks/project_baseline.ipynb
-```
-
-#### Step 2: Comprehensive EDA & Data Quality Auditing
-Launch `Notebooks/EDA audit.ipynb` for complete missingness analysis, duplicate text auditing, source ID grouping, and script distribution analysis:
-```bash
-jupyter notebook "Notebooks/EDA audit.ipynb"
-```
-
-#### Step 3: Machine Learning Baselines Pipeline
-Launch `basilineversion.ipynb` or `Notebooks/V6_ tfidf_svm_baseline.ipynb` for TF-IDF vectorization (word 1-2 + char 3-5 n-grams), Grouped Shuffle Split validation, Naive Bayes, Logistic Regression, and LinearSVC benchmark models:
-```bash
-jupyter notebook Notebooks/V6_\ tfidf_svm_baseline.ipynb
-```
-
-#### 4. Transformer Embedding Feature Extraction & Ensembles (v6/v7)
-Launch `Notebooks/V7 gated_fusion_cross_validation.ipynb` for 5-fold user-grouped feature extraction using frozen `google/muril-base-cased` and `FacebookAI/xlm-roberta-base` embeddings, MLP training with Focal Loss, and late fusion probability ensembling:
-```bash
-jupyter notebook "Notebooks/V7 gated_fusion_cross_validation.ipynb"
-```
-
-#### 5. End-to-End Fine-Tuning & Tri-Branch Gated Fusion (V10 / SIR-Gate)
-Launch `Notebooks/SIR-Gate final version Offensive Language Detection.ipynb` (dual GPU T4 environment recommended, e.g. Kaggle/Colab) for full joint transformer fine-tuning, differential learning rates, script feature fusion, and external benchmark evaluation on OffMix-3L:
-```bash
-jupyter notebook "Notebooks/SIR-Gate final version Offensive Language Detection.ipynb"
+# Install required Python packages from requirements.txt
+pip install -r requirements.txt
 ```
 
 ---
