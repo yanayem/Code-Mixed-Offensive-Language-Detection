@@ -1,0 +1,5 @@
+audit,count
+OffMix rows,1001
+Exact normalized-text matches in 60K training data,0
+OffMix duplicate normalized texts (after first occurrence),1
+Overlap-filtered external rows,1001

@@ -1,0 +1,4 @@
+split,n,off,name_error,shared_fit_id,shared_fit_text,eligible
+train,60000,19982,18,38241,48128,11872
+dev,20000,6661,6,12664,587,7110
+test,20000,6660,4,12653,590,7098

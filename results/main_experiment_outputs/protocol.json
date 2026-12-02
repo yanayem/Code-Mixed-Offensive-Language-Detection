@@ -1,0 +1,35 @@
+{
+  "train": "2174c77fe16442b5766c9e2c70c5be84e1c71d72aceac7ff35e6cce0ab5077eb",
+  "labels": "004b5d51af16bd94697bbbebbf53b01cb24dcf8dd31dc1c44045a2372950a116",
+  "folds": "8bcb30766b9f4e8d58aac4a9bab6453781b4e8c9d36c98f02f1d0274fba024be",
+  "external": "be786568248482b1ebd766846a4ee9fe0126bf5a45a78792bdce7d280cbcb272",
+  "epochs": 2,
+  "seeds": [
+    21
+  ],
+  "variants": [
+    "SIR",
+    "V7",
+    "MuRIL",
+    "XLMR",
+    "no_reliability",
+    "no_script",
+    "no_interaction"
+  ],
+  "patience": 2,
+  "delta": 0.001,
+  "lr": [
+    2e-05,
+    0.0005,
+    0.001
+  ],
+  "max_length": 96,
+  "features": [
+    60000,
+    80000
+  ],
+  "batch": 4,
+  "accum": 4,
+  "torch": "2.11.0+cu128",
+  "python": "3.13.15"
+}

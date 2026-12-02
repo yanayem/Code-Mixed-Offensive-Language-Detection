@@ -1,0 +1,9 @@
+variant,completed
+LinearSVC,True
+SIR,True
+V7,True
+MuRIL,True
+XLMR,True
+no_reliability,True
+no_script,True
+no_interaction,True

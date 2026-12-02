@@ -1,0 +1,1 @@
+{"seed": 21, "fold": 0, "variant": "XLMR", "best_epoch": 2, "temperature": 0.6624792856861886, "threshold": 0.58, "seconds": 2683.933673143387, "parameters": 278045186, "peak_GiB": [1.783360481262207, 5.584955215454102]}

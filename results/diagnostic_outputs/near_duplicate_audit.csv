@@ -1,0 +1,5 @@
+comparison,query_rows,reference_rows,matched_query_rows,verified_pairs,exact_pairs
+fit_validation,6017,48128,92,126,0
+fit_holdout,5855,48128,59,72,0
+validation_holdout,5855,6017,9,9,0
+full_train_offmix,1001,60000,0,0,0

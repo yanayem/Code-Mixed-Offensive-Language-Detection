@@ -1,0 +1,4 @@
+reference,n,id_overlap,text_overlap,both,union,eligible
+frozen_fit,20000,12653,590,341,12902,7098
+full_original_train,20000,15751,758,472,16037,3963
+complete_development_corpus,20000,15922,952,598,16276,3724
