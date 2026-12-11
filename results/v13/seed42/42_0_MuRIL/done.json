@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "variant": "MuRIL",
+  "best_epoch": 2,
+  "temperature": 0.6192173286238929,
+  "threshold": 0.59,
+  "seconds": 2747.934428691864,
+  "parameters": 237557762
+}

@@ -1,0 +1,17 @@
+file,column,max_abs_difference,match
+model_comparison.csv,accuracy,0.0,True
+model_comparison.csv,macro_f1,0.0,True
+model_comparison.csv,weighted_f1,0.0,True
+model_comparison.csv,off_f1,0.0,True
+model_comparison.csv,off_precision,0.0,True
+model_comparison.csv,off_recall,0.0,True
+model_comparison.csv,auc,0.0,True
+model_comparison.csv,brier,0.0,True
+oracle_thresholds.csv,source_threshold,0.0,True
+oracle_thresholds.csv,source_macro_f1,0.0,True
+oracle_thresholds.csv,oracle_threshold,0.0,True
+oracle_thresholds.csv,oracle_macro_f1,0.0,True
+external_bootstrap.csv,difference,0.0,True
+external_bootstrap.csv,lower,0.0,True
+external_bootstrap.csv,upper,0.0,True
+external_bootstrap.csv,n_resamples,0.0,True

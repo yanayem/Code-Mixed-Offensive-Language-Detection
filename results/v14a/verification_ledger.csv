@@ -1,0 +1,25 @@
+item,status,detail
+V12 resolved archive and protocol,PASS,88c098179aec0a9d6b2ba5c024ba259791d9999005a440d79f29f1a39cdf87ed
+model_comparison.csv,PASS,18 rows independently reproduced
+oracle_thresholds.csv,PASS,9 rows independently reproduced
+threshold_sweep.csv,PASS,1782 rows independently reproduced
+external_bootstrap.csv,PASS,4 rows independently reproduced
+calibration_decomposition.csv,PASS,57 rows independently reproduced
+prior_shift_sensitivity.csv,PASS,18 rows independently reproduced
+probability_saturation.csv,PASS,19 rows independently reproduced
+tokenizer_statistics.csv,PASS,4 rows independently reproduced
+length_stratified_metrics.csv,PASS,9 rows independently reproduced
+lexical_oov.csv,PASS,4 rows independently reproduced
+data_audit.csv,PASS,3 rows independently reproduced
+official_test_overlap.csv,PASS,3 rows independently reproduced
+user_stratified.csv,PASS,81 rows independently reproduced
+user_artifact_summary.csv,PASS,3 rows independently reproduced
+near_duplicate_audit.csv,PASS,4 rows independently reproduced
+false_negative_annotation_queue.csv,PASS,50 rows independently reproduced
+v11_reconciliation.csv,PASS,16 rows independently reproduced
+figures/threshold_sweep.png,PARTIAL,PNG decodes; replay figure available; human visual review required
+figures/tokenizer_truncation.png,PARTIAL,PNG decodes; replay figure available; human visual review required
+Manual false-negative annotation,PENDING,Human review required
+Semantic leakage exclusion,PARTIAL,Exact split checks and approximate LSH do not prove absence of semantic overlap
+Checkpoint availability,PENDING,Compact archives exclude model weights
+V13 optional audit,PENDING,No archive paths configured

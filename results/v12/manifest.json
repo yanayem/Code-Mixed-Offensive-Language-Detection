@@ -1,0 +1,58 @@
+{
+  "version": "V12",
+  "v10_protocol": {
+    "train": "2174c77fe16442b5766c9e2c70c5be84e1c71d72aceac7ff35e6cce0ab5077eb",
+    "labels": "004b5d51af16bd94697bbbebbf53b01cb24dcf8dd31dc1c44045a2372950a116",
+    "folds": "8bcb30766b9f4e8d58aac4a9bab6453781b4e8c9d36c98f02f1d0274fba024be",
+    "external": "be786568248482b1ebd766846a4ee9fe0126bf5a45a78792bdce7d280cbcb272",
+    "epochs": 2,
+    "seeds": [
+      21
+    ],
+    "variants": [
+      "SIR",
+      "V7",
+      "MuRIL",
+      "XLMR",
+      "no_reliability",
+      "no_script",
+      "no_interaction"
+    ],
+    "patience": 2,
+    "delta": 0.001,
+    "lr": [
+      2e-05,
+      0.0005,
+      0.001
+    ],
+    "max_length": 96,
+    "features": [
+      60000,
+      80000
+    ],
+    "batch": 4,
+    "accum": 4,
+    "torch": "2.11.0+cu128",
+    "python": "3.13.15"
+  },
+  "v11_banglishbert_metadata": "SIR",
+  "v10_location": "/kaggle/input/datasets/yeasinarafatnayem/v10-output",
+  "v11_location": "/kaggle/input/datasets/yeasinarafatnayem/v11-outputs",
+  "empirical_prior_shift": 0.6083647658057794,
+  "diagnostic_seed": 2026,
+  "neural_retraining": false,
+  "manual_annotation": "pending",
+  "official_test_neural_metrics": "not available without checkpoints",
+  "near_duplicate_method": "approximate LSH, exact candidate verification",
+  "external_thresholds": "oracle diagnostic only",
+  "packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.0",
+    "transformers": "5.16.1",
+    "datasketch": "2.0.0",
+    "sentencepiece": "0.2.2"
+  }
+}

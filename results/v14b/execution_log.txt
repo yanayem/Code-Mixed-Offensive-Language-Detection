@@ -1,0 +1,17 @@
+Extracted from saved notebook outputs; not an original output archive.
+
+Cell 2:
+off_1k.csv not attached; attempting download from the official GitHub repository...
+OffMix-3L source: /kaggle/working/off_1k.csv
+Rows: 1001 | original labels: {'NOT': 522, 'OFF': 479}
+
+Cell 3:
+V12 source: directory /kaggle/input/datasets/yeasinarafatnayem/v12-diagnostic-outputs 
+Frozen sample and prediction alignment PASS
+
+Cell 4:
+Private reviewer template: /kaggle/working/fn_annotation_private/reviewer_template.csv
+50 rows prepared; no human judgments generated.
+
+Cell 6:
+PENDING: human annotation. Download reviewer_template.csv and fill it manually.

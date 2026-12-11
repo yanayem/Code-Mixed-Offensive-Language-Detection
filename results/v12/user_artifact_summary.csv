@@ -1,0 +1,4 @@
+scope,users,off_only_users,off_only_rows,missing_user_rows
+training_only,11,6,2679,9887
+full_original_train_descriptive,11,6,3330,12402
+full_development_descriptive,11,6,4450,16488

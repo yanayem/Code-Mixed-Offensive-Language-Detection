@@ -1,0 +1,31 @@
+Extracted from saved notebook outputs; not an original output archive.
+
+Cell 3:
+                                                        check  status                                                                                                             detail
+                                             V10 frozen split    PASS                                      Label/fold hashes and group separation verified; raw source not rehashed here
+                                                (21, 'MuRIL')    PASS                                                                               Prediction and metric reconciliation
+                                                   (21, 'V7')    PASS                                                                               Prediction and metric reconciliation
+                                                  (21, 'SIR')    PASS                                                                               Prediction and metric reconciliation
+     /kaggle/input/datasets/yeasinarafatnayem/v13-core-seed21    PASS                                                                                 Archive protocol and recorded pins
+                                                (42, 'MuRIL')    PASS                                                                               Prediction and metric reconciliation
+                                                   (42, 'V7')    PASS                                                                               Prediction and metric reconciliation
+                                                  (42, 'SIR')    PASS                                                                               Prediction and metric reconciliation
+/kaggle/input/datasets/yeasinarafatnayem/v13-seed2026-outputs    PASS                                                                                 Archive protocol and recorded pins
+                                           (21, 'SIR_low_lr') PENDING                                                                                          No verified completed job
+                                               (21, 'V7_aux') PENDING                                                                                          No verified completed job
+                                             (21, 'no_tfidf') PENDING                                                                                          No verified completed job
+                                              (2026, 'MuRIL') PENDING                                                                                          No verified completed job
+                                                (2026, 'SIR') PENDING                                                                                          No verified completed job
+                                                 (2026, 'V7') PENDING                                                                                          No verified completed job
+                                     checkpoint (21, 'MuRIL') PENDING                                                                                         0 matching extracted files
+                                       checkpoint (21, 'SIR') PENDING                                                                                         0 matching extracted files
+                                        checkpoint (21, 'V7') PENDING                                                                                         0 matching extracted files
+                                     checkpoint (42, 'MuRIL') PENDING                                                                                         0 matching extracted files
+                                       checkpoint (42, 'SIR') PENDING                                                                                         0 matching extracted files
+                                        checkpoint (42, 'V7') PENDING                                                                                         0 matching extracted files
+                                   checkpoint (2026, 'MuRIL') PENDING                                                                                         0 matching extracted files
+                                     checkpoint (2026, 'SIR') PENDING                                                                                         0 matching extracted files
+                                      checkpoint (2026, 'V7') PENDING                                                                                         0 matching extracted files
+                                    Full training environment PARTIAL Recorded pins only; CUDA, tokenizer dependencies, model revisions and original vocabulary identity not established
+                                             Human annotation PENDING                                                                                     Not evaluated in this notebook
+Output: /kaggle/working/v14d_reproducibility_audit_outputs.zip

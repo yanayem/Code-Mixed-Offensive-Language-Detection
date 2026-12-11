@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "variant": "V7",
+  "best_epoch": 2,
+  "temperature": 1.3553801791851083,
+  "threshold": 0.5199999999999999,
+  "seconds": 5277.561319828033,
+  "parameters": 543087947
+}

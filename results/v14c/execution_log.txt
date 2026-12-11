@@ -1,0 +1,31 @@
+Extracted from saved notebook outputs; not an original output archive.
+
+Cell 1:
+Training source verified
+Rows: 60000 | label distribution: {'NOT': 40018, 'OFF': 19982}
+Observed training fingerprint: 2174c77fe16442b5766c9e2c70c5be84e1c71d72aceac7ff35e6cce0ab5077eb
+Exact V7/v6.1 training source fingerprint: PASS
+
+Cell 2:
+off_1k.csv not attached; attempting download from the official GitHub repository...
+OffMix-3L source: /kaggle/working/off_1k.csv
+Rows: 1001 | original labels: {'NOT': 522, 'OFF': 479}
+
+Cell 3:
+V12 source: directory /kaggle/input/datasets/yeasinarafatnayem/v12-diagnostic-outputs 
+Frozen source, split, annotation and prediction alignment PASS
+
+Cell 4:
+V12 aggregate and selected-sample OOV reconciliation PASS
+
+Cell 5:
+  analyzer       coverage_status  sample_count
+0     char          NOT_ASSESSED            39
+1     char               PARTIAL            11
+2     word            ALL_ABSENT             2
+3     word           ALL_PRESENT             3
+4     word          NOT_ASSESSED            39
+5     word  NO_ANALYZER_FEATURES             1
+6     word               PARTIAL             5
+Cell 5:
+Output: /kaggle/working/v14c_lexical_cue_outputs.zip

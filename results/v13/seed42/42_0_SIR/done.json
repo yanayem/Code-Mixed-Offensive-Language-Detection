@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "variant": "SIR",
+  "best_epoch": 2,
+  "temperature": 1.3808264896520603,
+  "threshold": 0.5599999999999999,
+  "seconds": 5352.4884967803955,
+  "parameters": 543199883
+}
