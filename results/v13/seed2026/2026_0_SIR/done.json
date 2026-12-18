@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "variant": "SIR",
+  "best_epoch": 2,
+  "temperature": 1.455176917457002,
+  "threshold": 0.5399999999999999,
+  "seconds": 5746.199481487274,
+  "parameters": 543199883
+}

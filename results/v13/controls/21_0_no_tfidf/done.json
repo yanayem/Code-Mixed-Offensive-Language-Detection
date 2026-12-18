@@ -1,0 +1,9 @@
+{
+  "seed": 21,
+  "variant": "no_tfidf",
+  "best_epoch": 2,
+  "temperature": 0.8513047405711262,
+  "threshold": 0.4799999999999999,
+  "seconds": 5107.685279846191,
+  "parameters": 516120776
+}

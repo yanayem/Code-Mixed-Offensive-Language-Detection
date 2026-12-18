@@ -1,0 +1,13 @@
+seed,variant,completed
+21,MuRIL,False
+21,V7,False
+21,SIR,False
+42,MuRIL,False
+42,V7,False
+42,SIR,False
+2026,MuRIL,False
+2026,V7,False
+2026,SIR,False
+21,SIR_low_lr,True
+21,V7_aux,True
+21,no_tfidf,True

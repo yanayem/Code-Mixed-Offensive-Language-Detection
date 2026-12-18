@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "variant": "MuRIL",
+  "best_epoch": 2,
+  "temperature": 0.6686840877349015,
+  "threshold": 0.5499999999999999,
+  "seconds": 2965.6304636001587,
+  "parameters": 237557762
+}
