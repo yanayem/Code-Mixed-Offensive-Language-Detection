@@ -1,3 +1,7 @@
+# Interim revision notice
+
+The benchmark tables below are historical. See [revised results and limitations](docs/REVISION_STATUS.md) for the three-seed V21 summary. Historical causal claims about lexical gate weights are not established by the available evidence. Exact group separation does not establish absence of semantic overlap.
+
 # Code-Mixed Offensive Language Detection in Bangla, English, and Hindi
 
 *Research Paper Title*: **Beyond Gated Fusion: A Leakage-Aware Study of Synthetic-to-Natural Generalization in Trilingual Code-Mixed Offensive Language Detection**
