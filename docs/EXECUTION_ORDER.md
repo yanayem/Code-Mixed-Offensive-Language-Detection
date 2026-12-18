@@ -1,16 +1,18 @@
-# Execution order
-
-Use Kaggle with the original source dataset and the frozen V10 artifacts. Notebook paths retain the existing repository naming for stages 00–04.
-
-1. `00_dataset_audit.ipynb` — source audit.
-2. `01_main_experiment.ipynb` — V10 GPU.
-3. `02-technical-revision.ipynb` — V11 GPU, V10 input.
-4. `04-diagnostic-analysis.ipynb` — V12 CPU, V10 and V11 inputs.
-5. `05_robustness_seed21.ipynb`, `05_robustness_seed42.ipynb`, `05_robustness_seed2026.ipynb` — separate GPU sessions, V10/V11/V12 inputs.
-6. `06_cpu_verification.ipynb` — V10/V11/V12 inputs.
-7. `07_false_negative_analysis.ipynb` — V10/V12; private reviewer outputs.
-8. `08_lexical_cue_verification.ipynb` — original data, V10/V12 and private preliminary annotations.
-9. `09_reproducibility_audit.ipynb` — V10 and available V13 archives; rerun after remaining experiments.
-10. Controls, final verification and final figure regeneration remain pending.
-
-The notebooks use Kaggle paths; attach the matching datasets or adjust configuration cells. `requirements/v13.txt` records the observed V13 training pins, not a complete environment lock. The existing root requirements file is unchanged.
+# Execution order (interim V22)
+Run in Kaggle with frozen V10 split artifacts. Use matching dataset inputs and inspect configuration cells before execution.
+1. 00_dataset_audit.ipynb — source audit.
+2. 01_main_experiment.ipynb — V10 GPU.
+3. 02_technical_revision.ipynb — V11 GPU, V10.
+4. 04_diagnostic_analysis.ipynb — V12 CPU, V10/V11.
+5. 05_robustness_seed21.ipynb and 05_robustness_seed42.ipynb; 05-robustness-controls.ipynb — GPU, V10/V11/V12.
+6. V14 CPU verification — exact executed revision to reconcile.
+7. V15 consolidation — original notebook still missing; results/v15_consolidation.zip.
+8. 08-remaining-seed-checkpoint.ipynb — V16 GPU seed 2026.
+9. 09-final-reproducibility-verification(1).ipynb — V17.1 CPU, three seeds.
+10. 10-final-scientific-validation(1).ipynb — V18 CPU, prior evidence and checkpoints.
+11. 11-full-length256-training(1).ipynb — V19 GPU, V10 frozen split, seed 21.
+12. 12-final-reproducibility-audit(1).ipynb — V20.1 CPU, V13 seed21, V19, V17.1.
+13. 13-final-publication-evidence.ipynb — V21 CPU, V20.1 and V17.1.
+14. 14-final-supervisor-handover.ipynb — V22 CPU, V21, V14D, V18, V10, V11.
+15. 15-human-fn-review-v23.ipynb — V23 CPU, V22; private human review, pending.
+All paths are under notebooks/. Historical notebooks and result archives must be matched by protocol and hashes, not filenames alone. Use source-validation thresholds; external oracle thresholds are diagnostic only.
