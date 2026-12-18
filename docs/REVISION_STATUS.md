@@ -1,19 +1,11 @@
-# Interim revision status
+# Interim revision status (V22)
 
-This supplement preserves the original repository and adds available revision artifacts. It is not a final release.
+The revised experiments include three seeds (21, 42, 2026), seed-21 full training at length 256 for MuRIL and V7, no-TF-IDF fusion and auxiliary-loss controls. The V21 publication evidence reports the following macro-F1 percentages (mean ± sample SD):
 
-| Stage | Evidence / status |
-|---|---|
-| V10 | Existing main experiment outputs |
-| V11 | Existing technical revision summaries; full archive could not be opened in this packaging session |
-| V12 | Extracted diagnostic archive |
-| V13 seed 21 and 42 | Extracted prediction and metric archives |
-| V13 seed 2026 | Notebook only; running at packaging time |
-| V13 controls | Pending; no placeholder results |
-| V14-A | Extracted CPU verification archive |
-| V14-B | Saved execution log; raw annotations excluded; human review pending |
-| V14-C | Saved execution log; original output ZIP not supplied |
-| V14-D | Saved interim execution log; original output ZIP not supplied |
-| Final verification and revised figures | Pending |
+| Model | Synthetic holdout | Natural OffMix-3L | Filtered official |
+|---|---:|---:|---:|
+| MuRIL | 81.44 ± 0.33 | 60.85 ± 2.17 | 89.71 ± 0.41 |
+| V7 | 81.36 ± 0.09 | 49.13 ± 1.19 | 93.83 ± 0.13 |
+| SIR-Gate | 82.12 ± 0.33 | 46.40 ± 2.13 | 94.23 ± 0.25 |
 
-The existing README and figures are retained as historical material; they have not been updated to reflect the final revision. Do not interpret them as final three-seed findings.
+Source: V21 table_main_percent.csv. This is an interim summary, not a new experiment. External oracle thresholds are diagnostic only. High lexical gate weights do not establish causality. Human false-negative review, historical source equivalence, checkpoint forward equivalence, semantic overlap exclusion and figure review remain outstanding. Original executed notebooks and full evidence archives are not yet transferred to this branch.
