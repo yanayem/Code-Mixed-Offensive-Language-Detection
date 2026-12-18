@@ -195,14 +195,27 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 
 ```text
 .
-├── notebooks/                                  # Primary research notebooks
+├── notebooks/                                  # Primary research & validation notebooks
 │   ├── 00_dataset_audit.ipynb                  # Dataset EDA, missingness matrix, duplicate & leakage audits
-│   ├── 01_main_experiment.ipynb                # Primary SIR-Gate end-to-end model, baselines, ablations & OffMix-3L evaluation
+│   ├── 01_main_experiment.ipynb                # Primary SIR-Gate model, baselines, ablations & OffMix-3L evaluation
+│   ├── 02_technical_revision.ipynb             # Three-seed V21 revision & multi-seed replication
+│   ├── 03_generate_figures.ipynb               # Figure generation pipeline for paper visual assets
+│   ├── 04_diagnostic_analysis.ipynb            # Error diagnostics, gate behavior & calibration analysis
+│   ├── 05_robustness_controls.ipynb            # Control experiments & seed robustness checks
+│   ├── 06_cpu_verification.ipynb               # CPU execution & environment cross-verification
+│   ├── 07_final_evidence_consolidation.ipynb   # Multi-seed evidence consolidation & metric verification
+│   ├── 08_remaining_seed_checkpoint.ipynb      # Remaining seed evaluation & checkpoint validation
+│   ├── 09_final_reproducibility_verification.ipynb # Final end-to-end reproducibility verification
+│   ├── 10_final_scientific_validation.ipynb    # Final scientific validation & statistical tests
+│   ├── 11_full_length256_training.ipynb       # Length-256 sequence length sensitivity training
+│   ├── 12_final_reproducibility_audit.ipynb    # Full repository reproducibility & artifact audit
+│   ├── 13_final_publication_evidence.ipynb     # Final publication evidence & table generation
+│   ├── 14_final_supervisor_handover.ipynb     # Final supervisor handover & summary report
+│   ├── 15_human_fn_review_v23.ipynb           # Human false-negative qualitative audit (V23)
 │   └── preliminary_experiments/                # Exploratory baselines and early phase iterations
-│       ├── early_baseline.ipynb                # Initial ML baseline models & preprocessing checks
-│       ├── initial_baseline.ipynb              # Assignment kickoff & baseline model card worksheets
-│       ├── tfidf_svm_baseline.ipynb            # ML baselines (LinearSVC, Logistic Regression, Naive Bayes)
-│       └── gated_fusion_cross_validation.ipynb # 5-Fold User-Grouped CV with frozen MuRIL & XLM-R embeddings
+│       ├── classical_ml_baselines.ipynb        # Initial ML baseline models & preprocessing checks
+│       ├── gated_fusion_cross_validation.ipynb # 5-Fold User-Grouped CV with frozen embeddings
+│       └── leakage_aware_tfidf_svm_v6_1.ipynb  # TF-IDF LinearSVC grouped validation baseline
 ├── figures/                                    # Publication-ready figures and visual documentation
 │   ├── README.md                               # Detailed visual documentation for all paper figures
 │   ├── 01_architecture.png                     # SIR-Gate Gated Tri-Branch architecture diagram
@@ -241,8 +254,12 @@ To reproduce the study results from scratch, execute notebooks in the following 
    - Performs Kaggle dataset missingness analysis, duplicate text detection, Union-Find source grouping, and script proportion profiling.
 2. **`notebooks/01_main_experiment.ipynb`**:
    - Runs the main SIR-Gate tri-branch architecture fine-tuning, single-backbone baselines (MuRIL, XLM-R), component ablations (`no_script`, `no_reliability`, `no_interaction`), threshold calibration, and external OffMix-3L generalization audit.
-3. **`notebooks/preliminary_experiments/`**:
-   - Contains preliminary explorations (`early_baseline.ipynb`, `tfidf_svm_baseline.ipynb`, `gated_fusion_cross_validation.ipynb`).
+3. **`notebooks/02_technical_revision.ipynb` – `notebooks/07_final_evidence_consolidation.ipynb`**:
+   - Multi-seed V21 revision experiments, control baselines, and figure generation.
+4. **`notebooks/08_remaining_seed_checkpoint.ipynb` – `notebooks/15_human_fn_review_v23.ipynb`**:
+   - Scientific validation, length-256 sensitivity experiments, end-to-end reproducibility audits, publication evidence, supervisor handover reports, and human qualitative FN analysis.
+5. **`notebooks/preliminary_experiments/`**:
+   - Contains preliminary explorations (`classical_ml_baselines.ipynb`, `gated_fusion_cross_validation.ipynb`, `leakage_aware_tfidf_svm_v6_1.ipynb`).
 
 ---
 
