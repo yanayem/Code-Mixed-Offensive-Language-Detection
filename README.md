@@ -1,6 +1,16 @@
-# Interim revision notice
+# Current experimental evidence (interim V22)
 
-The benchmark tables below are historical. See [revised results and limitations](docs/REVISION_STATUS.md) for the three-seed V21 summary. Historical causal claims about lexical gate weights are not established by the available evidence. Exact group separation does not establish absence of semantic overlap.
+Three-seed macro-F1 (percent, mean ± sample SD; seeds 21, 42, 2026):
+
+| Model | Synthetic holdout | Natural OffMix-3L | Filtered official |
+|---|---:|---:|---:|
+| MuRIL | 81.44 ± 0.33 | 60.85 ± 2.17 | 89.71 ± 0.41 |
+| V7 | 81.36 ± 0.09 | 49.13 ± 1.19 | 93.83 ± 0.13 |
+| SIR-Gate | 82.12 ± 0.33 | 46.40 ± 2.13 | 94.23 ± 0.25 |
+
+Source: [V21 publication table](results/publication_tables/table_main_percent.csv). MuRIL leads on natural OffMix-3L among these three models. Controls and length-256 comparisons are single-seed descriptive evidence. Gate weights do not establish causation. Historical source equivalence, semantic overlap exclusion, human review and forward equivalence remain pending.
+
+See [execution order](docs/EXECUTION_ORDER.md), [supervisor tracker](docs/SUPERVISOR_REQUIREMENT_TRACKER.md), [checkpoint handling](docs/DATA_AND_CHECKPOINTS.md), [figure index](results/publication_figures/README.md) and [V21 archive](results/v21_publication_evidence.zip). The older tables and protocol descriptions below are historical, not the revised benchmark.
 
 # Code-Mixed Offensive Language Detection in Bangla, English, and Hindi
 
@@ -26,7 +36,7 @@ The benchmark tables below are historical. See [revised results and limitations]
 Social media content in South Asian contexts frequently exhibits **code-mixing**—alternating between English (Latin script), Bengali, and Hindi (Devanagari script) within a single post or sentence. Detecting offensive content in such code-mixed environments presents unique NLP challenges, including non-standard orthography, multi-script mixing, informal Romanized transliterations (Banglish/Hinglish), and severe data leakage risks from user metadata and source augmentation.
 
 This repository provides a comprehensive end-to-end benchmark for **Bangla-English-Hindi Code-Mixed Offensive Language Detection**, offering three primary research contributions:
-1. **Overlap Audit & Leakage-Safe Partitioning Protocol**: Connected-component user/source grouping using Union-Find on shared source IDs and normalized text to eliminate duplicate and metadata leakage across splits.
+1. **Overlap Audit & Leakage-Safe Partitioning Protocol**: Connected-component user/source grouping using Union-Find on shared source IDs and normalized text to reduce duplicate and metadata leakage risks across splits.
 2. **Matched Model Comparisons**: Standalone classifiers (LinearSVC, MuRIL, XLM-R), conventional gated fusion, and an extended tri-branch architecture conditioned on Script proportions, pairwise Interactions, and Auxiliary Reliability entropy (SIR-Gate).
 3. **Synthetic-to-Natural Generalization Audit**: External evaluation on 1,001 naturally written OffMix-3L social media posts assessing classification accuracy, source domain calibration, and dynamic gate weight allocation.
 
@@ -127,7 +137,7 @@ To prevent optimistic metric inflation caused by duplicate texts and repeated so
 | **TF-IDF + LinearSVC** | **Word (1-2) + Char (3-5)** | **Grouped Split (Leakage-Safe)** | **80.26%** | **77.69%** | **80.07%** |
 | TF-IDF + LinearSVC | Word (1-2) + Char (3-5) | Full-Train Test Evaluation | 91.81% | 90.72% | 91.78% |
 
-> **Key Finding**: Random row splits inflate validation metrics (~89.3% vs ~80.3%) due to source ID and text overlap across splits. Leakage-safe grouped validation reflects true model performance.
+> **Key Finding**: Random row splits inflate validation metrics (~89.3% vs ~80.3%) due to source ID and text overlap across splits. Grouped validation reduces measured overlap risk but does not guarantee absence of semantic leakage.
 
 ![Model Performance Comparison](./figures/04_model_comparison.png)
 
@@ -178,7 +188,7 @@ End-to-end trainable transformer backbones with differential learning rates, scr
 | **SIR-Gate (Gated Tri-Branch)** | **80.43%** | 47.30% |
 | **SIR-Gate Ablations** | 79.97% – 80.46% | 45.60% – 51.30% |
 
-> **Key Research Discovery**: While SIR-Gate achieves the highest score on synthetic internal holdout data (**80.43% Macro-F1**), standalone MuRIL (**60.10%**) and conventional fusion (**60.00%**) generalize significantly better on naturally written out-of-distribution OffMix-3L text. Dynamic gates allocate **69–70% of mean weight** to lexical TF-IDF n-gram features, which causes the gated model to memorize synthetic training artifacts rather than transferring well to natural writing. Paired bootstrap testing confirms no statistically significant advantage for SIR-Gate over conventional fusion on internal synthetic data ($\Delta = -0.003$, 95% CI $[-0.012, 0.006]$).
+> **Key Research Discovery**: While SIR-Gate achieves the highest score on synthetic internal holdout data (**80.43% Macro-F1**), standalone MuRIL (**60.10%**) and conventional fusion (**60.00%**) generalize significantly better on naturally written out-of-distribution OffMix-3L text. Dynamic gates allocate **69–70% of mean weight** to lexical TF-IDF n-gram features, which motivates a lexical-shortcut hypothesis but does not establish causation. Paired bootstrap testing confirms no statistically significant advantage for SIR-Gate over conventional fusion on internal synthetic data ($\Delta = -0.003$, 95% CI $[-0.012, 0.006]$).
 
 ### 4. Hyperparameters & Training Settings (SIR-Gate)
 - **Model Backbones**: `google/muril-base-cased` (placed on `cuda:0`) and `FacebookAI/xlm-roberta-base` (placed on `cuda:1`).
@@ -267,7 +277,7 @@ To reproduce the study results from scratch, execute notebooks in the following 
 
 ### Environment Setup & Installation
 
-Clone the repository and install dependencies in your Python environment (Python 3.8+ recommended):
+Clone the repository and install dependencies in your Python environment (see the recorded environment in requirements.txt):
 
 ```bash
 git clone https://github.com/yanayem/Code-Mixed-Offensive-Language-Detection.git
